@@ -3,12 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.routers import recommend, special_modes, context, ml_admin
 
 app = FastAPI(
-    title="AI Context-Aware Music Recommendation System API",
-    description="Backend service providing real-time context-aware music recommendations using FastAPI and Scikit-Learn Hybrid Recommender.",
-    version="3.0.0"
+    title="Context Beats API",
+    description="Context-aware music recommendation service powering personalized playlists based on location, weather, activity, and mood.",
+    version="1.0.0"
 )
 
-# Enable CORS for Flutter mobile/web clients
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -25,17 +24,15 @@ app.include_router(ml_admin.router)
 @app.get("/")
 def root():
     return {
-        "status": "healthy",
-        "service": "AI-Powered Context-Aware Music Recommendation Engine",
-        "version": "3.0.0 (Phase 3 Hybrid ML Engine Active)",
+        "status": "online",
+        "service": "Context Beats Music Recommendation Engine",
+        "version": "1.0.0",
         "endpoints": {
             "recommend": "POST /api/recommend",
-            "retrain_model": "POST /api/model/retrain",
-            "model_status": "GET /api/model/status",
+            "feedback": "POST /api/feedback",
             "weather": "GET /api/context/weather",
             "activity": "POST /api/context/activity",
             "mood": "POST /api/context/mood",
-            "aggregate": "POST /api/context/aggregate",
             "docs": "/docs"
         }
     }

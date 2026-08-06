@@ -1,171 +1,145 @@
-# Context Beats AI — AI-Powered Context-Aware Music Recommendation System
+# Context Beats AI 🎧
 
-> **A real-time, context-aware music recommendation engine that adapts song choices based on live weather, location geofences, physical activity sensors, NLP mood analysis, and Spotify Web API previews.**
+An intelligent, context-aware music recommendation engine built with **FastAPI**, **Scikit-Learn**, and **Flutter**.
 
----
-
-## 📌 Overview
-
-Traditional music recommendation platforms rely heavily on static playlists or historical listening logs. However, listener preferences shift dynamically based on real-world context — listening to acoustic folk on a rainy morning requires a vastly different mood match than sprinting during an intense gym workout or driving on a highway at night.
-
-**Context Beats AI** solves the context-blind music recommendation problem. By pairing a Flutter mobile/web client with a FastAPI backend and a hybrid machine learning engine (TF-IDF Content-Based + KNN Collaborative Filtering), the system auto-senses the user's environment in real-time. It streams 30-second Spotify preview audio, provides single-tap Spotify links, and adapts playlist rankings on the fly.
+Unlike traditional music recommender systems that rely solely on historical listening habits, **Context Beats AI** dynamically adapts recommendation rankings in real time using ambient context—including real-time weather conditions, physical activity (via accelerometer motion variance), time of day, location geofencing, and NLP sentiment analysis.
 
 ---
 
-## ✨ Key Features
+## 🌟 Architecture Overview
 
-- **🧠 Hybrid ML Recommendation Engine (V3)**: Combines **TF-IDF + Cosine Similarity** content matching with **K-Nearest Neighbors (KNN)** collaborative filtering. Includes automatic cold-start fallback for new users.
-- **🛰️ Live Auto-Sensing Context Collection**: Automatically polls real-time GPS coordinates, OpenWeather live APIs, and accelerometer motion metrics.
-- **🏃 Activity & Driving Detection**: Real-time motion variance classification (Stationary, Walking, Running) with sustained >15 km/h driving speed overrides.
-- **📍 Geofence Context Detection**: Automatic Haversine distance detection for Home, College, and Gym geofence boundaries.
-- **🎧 Spotify Web API Integration**: Pre-enriches song metadata with official 30-second Spotify preview MP3 clips, high-res album artwork, and direct "Open in Spotify" links.
-- **⚡ Priority Special Modes**: Multi-tier priority resolution system for **Emergency/Relax Mode** (storms/stress), **Travel Mode**, **Festival Mode** (Diwali/Pongal calendar triggers), and **Voice Commands**.
-- **🔄 Dynamic Feedback Learning Loop**: Real-time weight adjustment based on user `like`, `skip`, and `repeat` actions.
-- **🛡️ Developer Debug Mode & Battery Optimization**: Toggleable debug simulator controls, 100m location distance filters, 30s activity debouncing, and app lifecycle pause/resume guards.
-
----
-
-## 🏗️ System Architecture
+The system uses a hybrid recommendation approach combining content-based feature filtering with collaborative user preference learning:
 
 ```mermaid
 flowchart TD
-    subgraph MobileClient ["Flutter Mobile / Web App"]
-        Sensors["GPS & Accelerometer (sensors_plus / geolocator)"]
-        UI["Flutter Glassmorphic UI (Provider)"]
-        AudioPlayer["Mini Audio Player (just_audio)"]
+    subgraph Client ["Flutter Mobile & Web Client"]
+        A[GPS & Geofence Sensor] -->|Location & Speed| G[Context Aggregator]
+        B[Accelerometer Sensor] -->|Variance / Activity| G
+        C[Weather API] -->|Temp / Condition| G
+        D[NLP Mood Input] -->|User Text| G
     end
 
-    subgraph ExternalAPIs ["External Services"]
-        WeatherAPI["OpenWeather API"]
-        SpotifyAPI["Spotify Web API"]
-    end
-
-    subgraph BackendService ["FastAPI Recommendation Server"]
-        Router["FastAPI Router /api/recommend"]
-        NLP["NLP Mood Text Analyzer"]
-        SpecialModes["Special Modes Resolver"]
+    subgraph Service ["FastAPI Recommendation Service"]
+        G -->|POST /api/recommend| H[Special Modes Priority Resolver]
+        H -->|Normal Flow| I[Hybrid ML Recommender Engine]
+        H -->|Override| J[Priority Mode: Emergency / Travel / Voice]
         
-        subgraph MLEngine ["Hybrid ML Engine V3"]
-            ContentEngine["TF-IDF Content-Based Filter"]
-            CollabEngine["KNN Collaborative Filter"]
-            FeedbackLoop["User Feedback Multiplier"]
+        subgraph Engine ["ML Engine Core"]
+            I --> K[TF-IDF Content Filter]
+            I --> L[KNN Collaborative Filter]
+            K & L --> M[Weighted Score Fusion & Feedback Multiplier]
         end
     end
 
-    Sensors --> UI
-    UI -->|POST /api/recommend| Router
-    WeatherAPI -->|Live Weather Data| Router
-    Router --> NLP
-    Router --> SpecialModes
-    SpecialModes --> MLEngine
-    ContentEngine --> MLEngine
-    CollabEngine --> MLEngine
-    FeedbackLoop --> MLEngine
-    MLEngine --> Router
-    SpotifyAPI -->|30s Preview & Album Art| AudioPlayer
-    Router -->|JSON Ranked Recommendations| UI
+    subgraph Output ["Playback & Delivery"]
+        M --> N[Spotify Web API Service]
+        N -->|30s MP3 Preview Clips & Album Artwork| O[Flutter Player UI]
+    end
 ```
+
+---
+
+## ⚡ Key Features
+
+- **Hybrid Machine Learning Engine**: Combines TF-IDF vector cosine similarity for track metadata matching with K-Nearest Neighbors (KNN) for collaborative user pattern matching. Handles cold-start users gracefully by prioritizing content features until sufficient interaction data is collected.
+- **Real-Time Sensor Integration**: Leverages mobile device sensors (Accelerometer & GPS) to classify activity (`stationary`, `walking`, `running`, `driving`) and geofenced locations (`Home`, `College`, `Gym`).
+- **Special Mode Priority Engine**: Hierarchical priority resolver that handles overrides such as Emergency Relax mode (during severe weather or high stress), Voice Shortcuts, and Travel mode (speeds $> 15\text{ km/h}$).
+- **Spotify Web API Integration**: Audio streaming layer supporting 30-second preview audio playback, high-resolution album artwork, and direct Spotify deep links.
+- **Natural Language Processing (NLP)**: Analyzes user-entered mood text to extract sentiment polarity and target audio energy levels.
+- **Feedback Loop**: Dynamically adjusts item recommendation weights based on real-time user interactions (`like` / `skip`).
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Component | Technology / Library | Purpose |
-| :--- | :--- | :--- |
-| **Frontend Framework** | Flutter 3.x (Dart) | Cross-platform Mobile & Web UI |
-| **State Management** | Provider | Reactive application state management |
-| **Device Sensors** | `geolocator`, `sensors_plus`, `permission_handler` | GPS location, accelerometer, and permission handling |
-| **Audio & Launchers** | `just_audio`, `url_launcher` | 30s Spotify preview playback & external app launching |
-| **Backend Framework** | Python 3.11, FastAPI, Uvicorn | High-performance RESTful API endpoints |
-| **Machine Learning** | Scikit-Learn, Pandas, NumPy | TF-IDF, Cosine Similarity & KNN Collaborative Filtering |
-| **External APIs** | Spotify Web API, OpenWeather API | Music metadata, preview clips & live weather |
-| **Test Suite** | Pytest | Automated unit & integration testing (20/20 Passing) |
+| Layer | Technologies Used |
+| :--- | :--- |
+| **Backend API** | Python 3.11, FastAPI, Uvicorn, Pydantic |
+| **Machine Learning** | Scikit-Learn (TF-IDF Vectorizer, NearestNeighbors), Pandas, NumPy |
+| **Frontend Mobile / Web** | Flutter 3.x, Dart, Provider State Management |
+| **Audio & Media** | `just_audio`, Spotify Web API |
+| **Sensors & Permissions** | `geolocator`, `sensors_plus`, `permission_handler` |
+| **Testing** | Pytest, FastAPI TestClient |
 
 ---
 
-## 🖼️ Screenshots
+## 🚀 Quick Start Guide
 
-| Home Screen & Live Ranks | Special Mode Banner | Settings & Geofences |
-| :---: | :---: | :---: |
-| *[Add Home Screen Screenshot Here]* | *[Add Special Mode Banner Screenshot Here]* | *[Add Settings Screen Screenshot Here]* |
-
----
-
-## 🚀 Setup & Installation Instructions
+### Prerequisites
+- Python 3.10+
+- Flutter 3.x SDK
+- Git
 
 ### 1. Backend Setup
 
 ```bash
-# 1. Navigate to backend directory
-cd backend
+# Clone the repository
+git clone https://github.com/Krishnan533/-context-beats-ai.git
+cd -context-beats-ai/backend
 
-# 2. Create virtual environment & install dependencies
+# Create virtual environment
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
 pip install -r requirements.txt
 
-# 3. Setup environment variables
-cp .env.example .env
-# Edit .env file and set SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET
-
-# 4. Optional: Run Spotify dataset enrichment script
-python scripts/enrich_songs_with_spotify.py
-
-# 5. Start FastAPI Backend Server
+# Start FastAPI server
 python -m uvicorn app.main:app --port 8000 --reload
 ```
 
-Once running, interactive Swagger API documentation will be available at: `http://localhost:8000/docs`.
+Backend Swagger documentation will be available at `http://127.0.0.1:8000/docs`.
 
 ### 2. Frontend Setup
 
 ```bash
-# 1. Navigate to frontend directory
-cd frontend
+cd ../frontend
 
-# 2. Install Flutter packages
+# Fetch Flutter dependencies
 flutter pub get
 
-# 3. Run Flutter App (Chrome Web or USB Mobile Device)
+# Run on Chrome or connected device
 flutter run -d chrome
 ```
 
 ---
 
-## 📡 API Endpoints Summary
+## 🧪 Running Tests
 
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `POST` | `/api/recommend` | Main endpoint returning context-aware ranked music recommendations |
-| `POST` | `/api/feedback` | Records `like`, `skip`, or `repeat` user actions to adjust ML weights |
-| `POST` | `/api/context/mood` | NLP text analyzer classifying mood and target energy |
-| `GET` | `/api/context/weather` | Returns current weather fallback/live status |
-| `POST` | `/api/model/retrain` | Triggers retraining of the hybrid ML recommendation model |
-| `GET` | `/docs` | Interactive Swagger API documentation |
-
----
-
-## 🧪 Testing
-
-The backend includes a comprehensive automated test suite verifying ML algorithms, cold-start fallback logic, context priority resolution, and API routers.
+To run the automated test suite covering ML scoring, priority mode resolution, NLP sentiment analysis, and API endpoints:
 
 ```bash
 cd backend
 python -m pytest
 ```
 
-**Test Status**: **20 / 20 Tests Passed (100% Pass Rate)**
+---
+
+## 📁 Repository Structure
+
+```
+.
+├── backend/
+│   ├── app/
+│   │   ├── data/           # Song catalog & interaction data
+│   │   ├── routers/        # FastAPI endpoint handlers
+│   │   └── services/       # ML recommender, NLP, & Spotify services
+│   ├── tests/              # Pytest automated test suite
+│   └── requirements.txt
+├── frontend/
+│   ├── lib/
+│   │   ├── models/         # Data models
+│   │   ├── providers/      # State management (Provider)
+│   │   ├── services/       # API, location, and sensor services
+│   │   ├── views/          # Application screens
+│   │   └── widgets/        # Reusable UI components
+│   └── pubspec.yaml
+├── DEMO.md                 # Live demonstration walkthrough script
+└── README.md
+```
 
 ---
 
-## 🔮 Future Enhancements
-
-- **📷 Facial Emotion Detection**: On-device camera analysis using OpenCV / MediaPipe for instant mood detection.
-- **⌚ Smartwatch HR Integration**: WearOS / Apple Watch heart-rate telemetry for real-time workout intensity tracking.
-- **🔑 Full Spotify OAuth & Web Playback SDK**: Full-length track playback for authenticated Spotify Premium users.
-
----
-
-## 📄 License
+## 📝 License
 
 Distributed under the MIT License. See `LICENSE` for details.

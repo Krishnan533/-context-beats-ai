@@ -10,7 +10,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _emailController = TextEditingController(text: "user@contextmusic.ai");
+  final TextEditingController _emailController = TextEditingController(text: "user@contextmusic.app");
   final TextEditingController _passwordController = TextEditingController(text: "password123");
 
   @override
@@ -42,7 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 24),
               const Text(
-                'Context Beats AI',
+                'Context Beats',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 28,
@@ -52,7 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 8),
               const Text(
-                'Real-Time Context-Aware Music Recommender',
+                'Context-Aware Music Recommendation Engine',
                 style: TextStyle(color: Colors.white54, fontSize: 14),
                 textAlign: TextAlign.center,
               ),
@@ -62,7 +62,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: _emailController,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
-                  labelText: 'Email (Firebase Auth)',
+                  labelText: 'Email Address',
                   labelStyle: const TextStyle(color: Colors.purpleAccent),
                   filled: true,
                   fillColor: const Color(0xFF1E1735),
@@ -100,7 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     elevation: 8,
                   ),
                   child: const Text(
-                    'Sign In (Firebase Auth)',
+                    'Sign In',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -109,7 +109,7 @@ class _LoginScreenState extends State<LoginScreen> {
               TextButton(
                 onPressed: widget.onLoginSuccess,
                 child: const Text(
-                  'Continue as Guest Demo User',
+                  'Continue as Guest',
                   style: TextStyle(color: Colors.white60, fontSize: 13),
                 ),
               ),

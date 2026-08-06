@@ -71,7 +71,6 @@ class CollaborativeEngine:
 
         pivot = df.pivot_table(index="user_id", columns="song_id", values="engagement_label", aggfunc="mean").fillna(0)
         
-        # Ensure all dataset songs exist in matrix
         for sid in self.song_ids:
             if sid not in pivot.columns:
                 pivot[sid] = 0.0
@@ -85,10 +84,6 @@ class CollaborativeEngine:
             self.model.fit(pivot.values)
 
     def rank(self, user_id: str) -> Tuple[Dict[str, float], bool]:
-        """
-        Returns (song_score_dict, is_cold_start).
-        If user interaction count < 10, is_cold_start = True.
-        """
         if self.user_item_matrix is None or user_id not in self.user_ids or self.model is None:
             return ({sid: 0.5 for sid in self.song_ids}, True)
 
@@ -99,12 +94,10 @@ class CollaborativeEngine:
         user_vec = self.user_item_matrix.loc[user_id].values.reshape(1, -1)
         distances, indices = self.model.kneighbors(user_vec)
 
-        # Average recommendations of similar users
         neighbor_indices = indices.flatten()
         similar_users = self.user_item_matrix.iloc[neighbor_indices]
         collab_scores = similar_users.mean(axis=0).to_dict()
 
-        # Normalize 0 to 1
         max_val = max(collab_scores.values()) if collab_scores and max(collab_scores.values()) > 0 else 1.0
         norm_scores = {sid: float(score / max_val) for sid, score in collab_scores.items()}
 
@@ -114,7 +107,7 @@ class HybridEngineV3:
     def __init__(self, dataset_path: str, synthetic_path: str, alpha_content: float = 0.6):
         self.dataset_path = dataset_path
         self.synthetic_path = synthetic_path
-        self.alpha = alpha_content  # 0.6 Content-Based, 0.4 Collaborative
+        self.alpha = alpha_content
         self.songs: List[Dict[str, Any]] = []
         self.interactions: List[Dict[str, Any]] = []
         self.user_feedback: Dict[str, Dict[str, float]] = {}
@@ -126,12 +119,10 @@ class HybridEngineV3:
 
     def load_and_train(self):
         try:
-            # 1. Load song library
             if os.path.exists(self.dataset_path):
                 with open(self.dataset_path, "r", encoding="utf-8") as f:
                     self.songs = json.load(f)
 
-            # 2. Load synthetic seed data
             if not os.path.exists(self.synthetic_path):
                 generate_synthetic_data(self.dataset_path, self.synthetic_path, 750)
 
@@ -139,13 +130,12 @@ class HybridEngineV3:
                 with open(self.synthetic_path, "r", encoding="utf-8") as f:
                     self.interactions = json.load(f)
 
-            # 3. Fit Content & Collaborative engines
             self.content_engine = ContentBasedEngine(self.songs)
             self.collab_engine = CollaborativeEngine(self.songs, self.interactions)
             self.is_trained = True
-            print(f"[HybridEngineV3] Trained on {len(self.songs)} songs and {len(self.interactions)} interaction logs.")
+            print(f"[HybridEngine] Model trained on {len(self.songs)} catalog tracks.")
         except Exception as e:
-            print(f"[HybridEngineV3] Training fallback: {e}")
+            print(f"[HybridEngine] Model training warning: {e}")
             self.is_trained = False
 
     def record_feedback(self, user_id: str, song_id: str, action: str):
@@ -157,10 +147,9 @@ class HybridEngineV3:
         elif action == "skip":
             self.user_feedback[user_id][song_id] = max(current - 0.45, 0.1)
 
-        # Log new interaction
         label = 2 if action == "like" else (0 if action == "skip" else 1)
         self.interactions.append({
-            "event_id": f"real_{len(self.interactions)+1}",
+            "event_id": f"evt_{len(self.interactions)+1}",
             "user_id": user_id,
             "song_id": song_id,
             "action": action,
@@ -174,21 +163,16 @@ class HybridEngineV3:
         time_of_day: str,
         activity: str,
         mood: str,
-        user_id: str = "demo_user",
+        user_id: str = "default_user",
         top_n: int = 10,
         target_energy: float = 0.5
     ) -> Dict[str, Any]:
-        # Graceful fallback check
         if not self.is_trained or not self.songs or not self.content_engine:
             return self._fallback_recommend(weather, time_of_day, activity, mood, top_n)
 
-        # 1. Content-based scores
         content_scores = self.content_engine.rank(weather, time_of_day, activity, mood, target_energy)
-
-        # 2. Collaborative scores & cold-start check
         collab_scores, is_cold_start = self.collab_engine.rank(user_id) if self.collab_engine else ({}, True)
 
-        # 3. Hybrid blend
         effective_alpha = 1.0 if is_cold_start else self.alpha
         user_weights = self.user_feedback.get(user_id, {})
         ranked_songs = []
@@ -204,7 +188,6 @@ class HybridEngineV3:
 
             match_pct = int(min(max(final_score * 100, 52), 99))
 
-            # Reasons
             reasons = []
             tags = s.get("tags", {})
             if weather in tags.get("weather", []):
@@ -214,7 +197,7 @@ class HybridEngineV3:
             if mood in tags.get("mood", []):
                 reasons.append(f"Matches {mood.capitalize()} Mood")
             if not reasons:
-                reasons.append("ML Hybrid Match")
+                reasons.append("Contextual Recommendation")
 
             scopy = dict(s)
             scopy["match_score"] = match_pct
@@ -232,12 +215,10 @@ class HybridEngineV3:
         }
 
     def _fallback_recommend(self, weather: str, time_of_day: str, activity: str, mood: str, top_n: int) -> Dict[str, Any]:
-        """Phase 1 Rule-based fallback if ML model fails"""
-        print("[HybridEngineV3] Using Phase 1 Rule-based Fallback")
         results = []
         for s in self.songs:
             scopy = dict(s)
             scopy["match_score"] = 75
-            scopy["context_reasons"] = ["Fallback Rule Match"]
+            scopy["context_reasons"] = ["Catalog Recommendation"]
             results.append(scopy)
         return {"is_cold_start": True, "alpha_content_weight": 1.0, "songs": results[:top_n]}
