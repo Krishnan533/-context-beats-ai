@@ -1,0 +1,26 @@
+# Python / Backend
+backend/.env
+backend/venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/app/routers/__pycache__/
+backend/app/services/__pycache__/
+backend/tests/__pycache__/
+backend/.pytest_cache/
+*.pyc
+
+# Flutter / Frontend
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.packages
+frontend/build/
+frontend/ephemeral/
+frontend/.pub-cache/
+frontend/.pub/
+
+# IDE / Operating System
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db

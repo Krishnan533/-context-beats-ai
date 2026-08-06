@@ -1,0 +1,36 @@
+{
+  "festivals": [
+    {
+      "name": "Diwali Festival of Lights",
+      "month": 10,
+      "day_range": [15, 30],
+      "mood_tags": ["festive", "upbeat", "bollywood", "happy"],
+      "icon": "🪔",
+      "banner_text": "Happy Diwali! Enjoy special festive beats for your celebration."
+    },
+    {
+      "name": "Pongal Harvest Festival",
+      "month": 1,
+      "day_range": [13, 17],
+      "mood_tags": ["folk", "festive", "upbeat"],
+      "icon": "🌾",
+      "banner_text": "Happy Pongal! Traditional festive folk playlist active."
+    },
+    {
+      "name": "Christmas & Holiday Season",
+      "month": 12,
+      "day_range": [20, 31],
+      "mood_tags": ["carol", "joyful", "cozy", "happy"],
+      "icon": "🎄",
+      "banner_text": "Merry Christmas! Cozy holiday playlist ready for you."
+    },
+    {
+      "name": "New Year Celebrations",
+      "month": 1,
+      "day_range": [1, 3],
+      "mood_tags": ["energetic", "party", "upbeat"],
+      "icon": "🎉",
+      "banner_text": "Happy New Year! High-energy celebration beats active."
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+[
+  {
+    "id": "song_001",
+    "title": "Midnight City Rain",
+    "artist": "Lofi Chillers",
+    "album": "Rainy Nights Vol. 1",
+    "genre": "Lofi Hip-Hop",
+    "tempo_bpm": 75,
+    "energy": 0.35,
+    "acousticness": 0.85,
+    "danceability": 0.4,
+    "valence": 0.45,
+    "tags": {
+      "weather": [
+        "rainy",
+        "cloudy",
+        "clear"
+      ],
+      "time_of_day": [
+        "evening",
+        "night"
+      ],
+      "activity": [
+        "stationary",
+        "studying",
+        "relaxing"
+      ],
+      "mood": [
+        "chill",
+        "focused",
+        "relaxed",
+        "sad"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Midnight%20City%20Rain",
+    "album_art_url": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_002",
+    "title": "Solar Power Sprint",
+    "artist": "Electra Pulse",
+    "album": "Neon Cardio",
+    "genre": "EDM / House",
+    "tempo_bpm": 128,
+    "energy": 0.92,
+    "acousticness": 0.05,
+    "danceability": 0.88,
+    "valence": 0.82,
+    "tags": {
+      "weather": [
+        "sunny",
+        "clear"
+      ],
+      "time_of_day": [
+        "morning",
+        "afternoon"
+      ],
+      "activity": [
+        "running",
+        "workout",
+        "driving"
+      ],
+      "mood": [
+        "energetic",
+        "happy",
+        "upbeat"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=energetic-hip-hop-10705.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Solar%20Power%20Sprint",
+    "album_art_url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_003",
+    "title": "Acoustic Morning Coffee",
+    "artist": "Hannah & The Strings",
+    "album": "Sunrise Sessions",
+    "genre": "Acoustic / Folk",
+    "tempo_bpm": 90,
+    "energy": 0.45,
+    "acousticness": 0.9,
+    "danceability": 0.55,
+    "valence": 0.7,
+    "tags": {
+      "weather": [
+        "sunny",
+        "cloudy",
+        "clear"
+      ],
+      "time_of_day": [
+        "morning"
+      ],
+      "activity": [
+        "stationary",
+        "walking",
+        "studying"
+      ],
+      "mood": [
+        "happy",
+        "relaxed",
+        "chill"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=acoustic-guitar-lofi-14080.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Acoustic%20Morning%20Coffee",
+    "album_art_url": "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_004",
+    "title": "Highway Highway Rush",
+    "artist": "Synthwave Runners",
+    "album": "Outrun 1984",
+    "genre": "Synthwave",
+    "tempo_bpm": 120,
+    "energy": 0.85,
+    "acousticness": 0.1,
+    "danceability": 0.75,
+    "valence": 0.65,
+    "tags": {
+      "weather": [
+        "clear",
+        "cloudy",
+        "rainy"
+      ],
+      "time_of_day": [
+        "night",
+        "evening"
+      ],
+      "activity": [
+        "driving",
+        "running"
+      ],
+      "mood": [
+        "energetic",
+        "focused",
+        "upbeat"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/10/14/audio_9939f7cf09.mp3?filename=synthwave-80s-110045.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Highway%20Highway%20Rush",
+    "album_art_url": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_005",
+    "title": "Deep Focus Nocturne",
+    "artist": "Clara Schumann Ensemble",
+    "album": "Piano by Candlelight",
+    "genre": "Classical / Piano",
+    "tempo_bpm": 60,
+    "energy": 0.2,
+    "acousticness": 0.98,
+    "danceability": 0.25,
+    "valence": 0.3,
+    "tags": {
+      "weather": [
+        "rainy",
+        "cloudy",
+        "snowy"
+      ],
+      "time_of_day": [
+        "night",
+        "evening"
+      ],
+      "activity": [
+        "studying",
+        "stationary",
+        "relaxing"
+      ],
+      "mood": [
+        "focused",
+        "chill",
+        "relaxed",
+        "sad"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2021/08/09/audio_884cb89495.mp3?filename=piano-moment-9835.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Deep%20Focus%20Nocturne",
+    "album_art_url": "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_006",
+    "title": "Sunset Beach Breeze",
+    "artist": "Tropical Dreams",
+    "album": "Ibiza Chillout",
+    "genre": "Tropical House",
+    "tempo_bpm": 110,
+    "energy": 0.7,
+    "acousticness": 0.3,
+    "danceability": 0.8,
+    "valence": 0.9,
+    "tags": {
+      "weather": [
+        "sunny",
+        "clear"
+      ],
+      "time_of_day": [
+        "afternoon",
+        "evening"
+      ],
+      "activity": [
+        "walking",
+        "driving",
+        "relaxing"
+      ],
+      "mood": [
+        "happy",
+        "upbeat",
+        "romantic"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/02/07/audio_4a9a087e35.mp3?filename=summer-tropical-house-18012.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Sunset%20Beach%20Breeze",
+    "album_art_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_007",
+    "title": "Thunderstorm Beats",
+    "artist": "Rainy Day Society",
+    "album": "Cozy Indoors",
+    "genre": "Ambient Lofi",
+    "tempo_bpm": 68,
+    "energy": 0.25,
+    "acousticness": 0.9,
+    "danceability": 0.3,
+    "valence": 0.35,
+    "tags": {
+      "weather": [
+        "rainy",
+        "snowy"
+      ],
+      "time_of_day": [
+        "evening",
+        "night",
+        "afternoon"
+      ],
+      "activity": [
+        "stationary",
+        "studying",
+        "relaxing"
+      ],
+      "mood": [
+        "chill",
+        "focused",
+        "relaxed"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8fa7270e2.mp3?filename=relaxing-ambient-lofi-10528.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Thunderstorm%20Beats",
+    "album_art_url": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_008",
+    "title": "Heavy Metal Beast",
+    "artist": "Iron Titan",
+    "album": "Adrenaline Maximum",
+    "genre": "Metal / Hard Rock",
+    "tempo_bpm": 160,
+    "energy": 0.98,
+    "acousticness": 0.01,
+    "danceability": 0.45,
+    "valence": 0.5,
+    "tags": {
+      "weather": [
+        "cloudy",
+        "clear"
+      ],
+      "time_of_day": [
+        "afternoon",
+        "evening"
+      ],
+      "activity": [
+        "workout",
+        "running"
+      ],
+      "mood": [
+        "energetic",
+        "upbeat"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/03/15/audio_b2880c5576.mp3?filename=hard-rock-action-10706.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Heavy%20Metal%20Beast",
+    "album_art_url": "https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_009",
+    "title": "Jazzy Midnight Cafe",
+    "artist": "The Blue Note Trio",
+    "album": "Manhattan Lounge",
+    "genre": "Jazz",
+    "tempo_bpm": 82,
+    "energy": 0.4,
+    "acousticness": 0.88,
+    "danceability": 0.65,
+    "valence": 0.6,
+    "tags": {
+      "weather": [
+        "rainy",
+        "clear",
+        "cloudy"
+      ],
+      "time_of_day": [
+        "night",
+        "evening"
+      ],
+      "activity": [
+        "stationary",
+        "walking",
+        "relaxing"
+      ],
+      "mood": [
+        "chill",
+        "romantic",
+        "relaxed"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/01/18/audio_289a06700c.mp3?filename=smooth-jazz-cafe-14081.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Jazzy%20Midnight%20Cafe",
+    "album_art_url": "https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_010",
+    "title": "Morning Stroll in Park",
+    "artist": "Sunny Days Project",
+    "album": "Golden Hour",
+    "genre": "Pop / Acoustic",
+    "tempo_bpm": 105,
+    "energy": 0.65,
+    "acousticness": 0.5,
+    "danceability": 0.72,
+    "valence": 0.85,
+    "tags": {
+      "weather": [
+        "sunny",
+        "clear"
+      ],
+      "time_of_day": [
+        "morning",
+        "afternoon"
+      ],
+      "activity": [
+        "walking",
+        "running"
+      ],
+      "mood": [
+        "happy",
+        "upbeat"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/05/16/audio_db65910243.mp3?filename=happy-ukulele-110034.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Morning%20Stroll%20in%20Park",
+    "album_art_url": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_011",
+    "title": "Diwali Festival Celebrations",
+    "artist": "Rhythm of India",
+    "album": "Festival Beats 2026",
+    "genre": "Bollywood / Folk",
+    "tempo_bpm": 132,
+    "energy": 0.95,
+    "acousticness": 0.2,
+    "danceability": 0.9,
+    "valence": 0.95,
+    "tags": {
+      "weather": [
+        "clear",
+        "sunny"
+      ],
+      "time_of_day": [
+        "evening",
+        "night"
+      ],
+      "activity": [
+        "walking",
+        "stationary",
+        "workout"
+      ],
+      "mood": [
+        "happy",
+        "energetic",
+        "upbeat"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=energetic-hip-hop-10705.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Diwali%20Festival%20Celebrations",
+    "album_art_url": "https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_012",
+    "title": "Snowy Cabin Acoustic",
+    "artist": "Winter Pines",
+    "album": "Northern Lights",
+    "genre": "Indie Folk",
+    "tempo_bpm": 72,
+    "energy": 0.3,
+    "acousticness": 0.92,
+    "danceability": 0.4,
+    "valence": 0.5,
+    "tags": {
+      "weather": [
+        "snowy",
+        "cloudy"
+      ],
+      "time_of_day": [
+        "morning",
+        "night",
+        "evening"
+      ],
+      "activity": [
+        "stationary",
+        "relaxing",
+        "studying"
+      ],
+      "mood": [
+        "chill",
+        "relaxed",
+        "focused"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=acoustic-guitar-lofi-14080.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Snowy%20Cabin%20Acoustic",
+    "album_art_url": "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_013",
+    "title": "Late Night Code Session",
+    "artist": "Cybernetic Mind",
+    "album": "Binary Drift",
+    "genre": "Ambient / Synth",
+    "tempo_bpm": 80,
+    "energy": 0.4,
+    "acousticness": 0.15,
+    "danceability": 0.5,
+    "valence": 0.4,
+    "tags": {
+      "weather": [
+        "clear",
+        "cloudy",
+        "rainy"
+      ],
+      "time_of_day": [
+        "night"
+      ],
+      "activity": [
+        "studying",
+        "stationary"
+      ],
+      "mood": [
+        "focused",
+        "chill"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Late%20Night%20Code%20Session",
+    "album_art_url": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_014",
+    "title": "Cross Country Highway",
+    "artist": "The Roadtrippers",
+    "album": "Coast to Coast",
+    "genre": "Indie Rock",
+    "tempo_bpm": 118,
+    "energy": 0.78,
+    "acousticness": 0.35,
+    "danceability": 0.68,
+    "valence": 0.8,
+    "tags": {
+      "weather": [
+        "sunny",
+        "clear"
+      ],
+      "time_of_day": [
+        "afternoon",
+        "morning"
+      ],
+      "activity": [
+        "driving"
+      ],
+      "mood": [
+        "happy",
+        "energetic",
+        "upbeat"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/10/14/audio_9939f7cf09.mp3?filename=synthwave-80s-110045.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Cross%20Country%20Highway",
+    "album_art_url": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=300&q=80"
+  },
+  {
+    "id": "song_015",
+    "title": "Zen Garden Meditation",
+    "artist": "Lotus Harmony",
+    "album": "Mindfulness",
+    "genre": "New Age / Meditation",
+    "tempo_bpm": 50,
+    "energy": 0.12,
+    "acousticness": 0.96,
+    "danceability": 0.15,
+    "valence": 0.5,
+    "tags": {
+      "weather": [
+        "rainy",
+        "cloudy",
+        "clear"
+      ],
+      "time_of_day": [
+        "morning",
+        "night"
+      ],
+      "activity": [
+        "stationary",
+        "relaxing"
+      ],
+      "mood": [
+        "relaxed",
+        "chill",
+        "focused"
+      ]
+    },
+    "cover_art": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=300&q=80",
+    "preview_url": "https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8fa7270e2.mp3?filename=relaxing-ambient-lofi-10528.mp3",
+    "external_spotify_url": "https://open.spotify.com/search/Zen%20Garden%20Meditation",
+    "album_art_url": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=300&q=80"
+  }
+]
