@@ -24,7 +24,7 @@ app.include_router(ml_admin.router)
 @app.get("/")
 def root():
     return {
-        "status": "online",
+        "status": "healthy",
         "service": "Context Beats Music Recommendation Engine",
         "version": "1.0.0",
         "endpoints": {
